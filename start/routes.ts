@@ -34,8 +34,10 @@ router
       .as('profile')
       .use(middleware.auth())
 
-    router.get('/status', async () => ({ online: true }))
     router.get('/download', [controllers.Downloads, 'stream'])
   })
   .prefix('/api/v1')
   .use(middleware.apiKey())
+
+router.get('/api/status', async () => ({ online: true }))
+router.get('/api/v1/status', async () => ({ online: true }))
