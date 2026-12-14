@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    image: suno-api:latest
+    container_name: suno-api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3334:3334"
+    volumes:
+      - suno-tmp:/tmp
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3334/api/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  suno-tmp:
