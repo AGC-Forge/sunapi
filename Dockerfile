@@ -24,5 +24,5 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=production-deps /app/node_modules ./node_modules
 COPY --from=build /app/build ./
-EXPOSE 3333
+EXPOSE 3334
 CMD ["node", "./bin/server.js"]

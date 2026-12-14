@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="/opt/suno-api"
+APP_DIR="/var/www/sunapi"
 cd "$APP_DIR"
 
 echo "==> Pull / build image"
