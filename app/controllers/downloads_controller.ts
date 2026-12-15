@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { sanitizeFilename } from '#services/filename'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -24,9 +25,10 @@ export default class DownloadsController {
       return response.badRequest({ error: 'format must be mp3 or wav' })
     }
 
+    const requestId = crypto.randomUUID().slice(0, 8)
     const safeName = sanitizeFilename(requestedName)
-    const tmpIn = path.join(os.tmpdir(), `suno_${clipId}_in.m4a`)
-    const tmpOut = path.join(os.tmpdir(), `suno_${clipId}_out.${format}`)
+    const tmpIn = path.join(os.tmpdir(), `suno_${clipId}_${requestId}_in.m4a`)
+    const tmpOut = path.join(os.tmpdir(), `suno_${clipId}_${requestId}_out.${format}`)
 
     try {
       const audioBuffer = await this.decryptor.decryptClipAudio(clipId)
