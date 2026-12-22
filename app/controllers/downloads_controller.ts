@@ -6,6 +6,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import { create as contentDisposition } from 'content-disposition'
 import { sanitizeFilename } from '#services/filename'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -49,7 +50,7 @@ export default class DownloadsController {
       response.header('Content-Type', mime)
       response.header('Content-Length', String(stat.size))
       response.header('Accept-Ranges', 'bytes')
-      response.header('Content-Disposition', `attachment; filename="${safeName}.${format}"`)
+      response.header('Content-Disposition', contentDisposition(`${safeName}.${format}`))
 
       const stream = createReadStream(tmpOut)
       stream.on('close', () => {
